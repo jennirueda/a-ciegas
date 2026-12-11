@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="es-MX"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>A Ciegas: cruza la ciudad sin verla</title>
+<meta name="description" content="Un juego para entender la discapacidad visual y la ciudad que la hace difícil.">
+<meta property="og:title" content="A Ciegas"><meta property="og:description" content="Cruza la ciudad sin verla. Después, arréglala.">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='7' fill='%2315121f'/><path d='M9 4 23 28' stroke='white' stroke-width='4'/><path d='M20 23 23 28' stroke='%23ff4a3d' stroke-width='4'/></svg>">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:wght@400;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+<script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.min.js"}}</script>
+</head><body>
+<div id="stage" aria-hidden="true"><canvas id="c"></canvas><div id="veil"></div><div id="flash"></div></div>
+<div id="live" class="sr" aria-live="assertive"></div>
+<button id="snd" aria-pressed="true">Sonido: sí</button>
+
+<main>
+<section id="home" class="screen">
+  <div class="hero"><h1>A Ciegas</h1><p class="lead">Cruza la ciudad sin verla. Después, arréglala.</p></div>
+  <div class="dock">
+    <h2 id="q">¿Cómo ves hoy?</h2>
+    <div id="cards" role="radiogroup" aria-labelledby="q"></div>
+    <p id="what"></p>
+    <div class="row"><button id="solo" class="main">Cruzar la calle</button><button id="duo">Jugar en pareja</button></div>
+    <p id="stats" class="small"></p>
+  </div>
+</section>
+
+<section id="brief" class="screen center" hidden><div class="panel">
+  <h2 id="bt"></h2><p id="bp"></p>
+  <div id="room" hidden><div id="qr"></div><div><p>Tu Guía escanea el código o abre:<br><a id="link" target="_blank"></a></p><p id="rst" class="small">Esperando a tu Guía…</p></div></div>
+  <dl class="keys"><div><dt>Caminar</dt><dd>Flechas, o los botones en pantalla</dd></div><div><dt>Bastón</dt><dd>Espacio, o toca la calle. Los ecos suenan del lado del obstáculo: usa audífonos.</dd></div><div><dt>Cruce</dt><dd>Si oyes motores, espera.</dd></div></dl>
+  <div class="row"><button id="go" class="main">Empezar</button><button class="home">Volver</button></div>
+</div></section>
+
+<section id="hud" hidden>
+  <div id="bar"><i></i></div><div id="top"><span id="rd"></span><span id="tm"></span><span id="hits"></span></div>
+  <p id="msg" aria-hidden="true"></p><div id="arrow" aria-hidden="true"></div>
+  <div id="pad"><button data-k="l" aria-label="Izquierda">←</button><button data-k="f" aria-label="Adelante">↑</button><button data-k="r" aria-label="Derecha">→</button><button data-k="c" class="main">Bastón</button></div>
+</section>
+
+<section id="fix" class="screen center" hidden><div class="panel">
+  <h2 id="fh"></h2><p>No eras tú: era la calle. Elige <b>tres mejoras</b> y crúzala otra vez.</p>
+  <div id="fixes"></div><div class="row"><button id="again" class="main" disabled>Elige 3 mejoras</button></div>
+</div></section>
+
+<section id="end" class="screen center" hidden><div class="panel wide">
+  <h2 id="eh"></h2><p id="ep"></p>
+  <h3>La calle de hoy</h3><canvas id="m1" class="map"></canvas><p id="s1" class="small"></p>
+  <h3>La calle que arreglaste</h3><canvas id="m2" class="map"></canvas><p id="s2" class="small"></p>
+  <p id="fact" class="fact"></p>
+  <h3>Ahora te toca afuera de la pantalla. Yo me comprometo a…</h3>
+  <p><label class="small">Tu apodo, que será público (opcional) <input id="nick" maxlength="14" autocomplete="off"></label></p>
+  <div id="pledges"></div><p id="saved" role="status"></p>
+  <h3 id="wh">Quienes ya cruzaron</h3><ul id="wall"></ul>
+  <div class="row"><button class="home main">Probar otra forma de ver</button></div>
+  <p class="small">Es una aproximación: estos minutos no equivalen a vivir con una discapacidad visual, y cada persona ve distinto. Fuentes: OMS; INEGI, Censo 2020.</p>
+</div></section>
+
+<section id="guide" hidden>
+  <p id="gmsg" role="status">Conectando…</p><canvas id="gm" aria-label="Mapa de la calle"></canvas>
+  <div class="gpad"><button data-g="izq">← Izquierda</button><button data-g="ade">↑ Adelante</button><button data-g="der">Derecha →</button><button data-g="alto" class="stop">¡Alto!</button></div>
+</section>
+</main>
+<script type="module" src="game.js"></script>
+</body></html>
